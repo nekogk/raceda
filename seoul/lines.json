@@ -1,4 +1,4 @@
-{
+.{
     "L1": {
         "st": "1호선", "en": "Line 1", "color": "#094E98",
         "icon": ["sm-icon", "background", "1"],
@@ -885,7 +885,7 @@
         "dwells": { "local": 1.07 }
     },
     "GTXA": {
-        "st": "GTX-A", "en": "GTX-A", "color": "#945F8C",
+        "st": "광역급행철도 A선", "en": "GTX Line A", "color": "#945F8C",
         "icon": ["gtx-icon", "background", "GTX\nA"],
         "services": {
             "local": [
@@ -911,7 +911,7 @@
         "dwells": { "local": 1.68 }
     },
     "GTXB": {
-        "st": "GTX-B", "en": "GTX-B", "color": "#19ABAE",
+        "st": "광역급행철도 B선", "en": "GTX Line B", "color": "#19ABAE",
         "icon": ["gtx-icon", "background", "GTX\nB"],
         "services": {
             "local": [
@@ -940,7 +940,7 @@
         "dwells": { "local": 1.68 }
     },
     "GTXC": {
-        "st": "GTX-C", "en": "GTX-C", "color": "#E3544E",
+        "st": "광역급행철도 C선", "en": "GTX Line C", "color": "#E3544E",
         "icon": ["gtx-icon", "background", "GTX\nC"],
         "services": {
             "local": [
@@ -971,7 +971,7 @@
         "dwells": { "local": 1.68, "ansan": 1.68 }
     },
     "GTXD": {
-        "st": "GTX-D", "en": "GTX-D", "color": "#BD257A",
+        "st": "광역급행철도 D선", "en": "GTX Line D", "color": "#BD257A",
         "icon": ["gtx-icon", "background", "GTX\nD"],
         "services": {
             "local": [
@@ -1014,7 +1014,7 @@
         "dwells": { "local": 1.68, "airport": 1.68 }
     },
     "GTXE": {
-        "st": "GTX-E", "en": "GTX-E", "color": "#6F4827",
+        "st": "광역급행철도 E선", "en": "GTX Line E", "color": "#6F4827",
         "icon": ["gtx-icon", "background", "GTX\nE"],
         "services": {
             "local": [
@@ -1044,7 +1044,7 @@
         "dwells": { "local": 1.68 }
     },
     "GTXF": {
-        "st": "GTX-F", "en": "GTX-F", "color": "#379D44",
+        "st": "광역급행철도 F선", "en": "GTX Line F", "color": "#379D44",
         "icon": ["gtx-icon", "background", "GTX\nF"],
         "services": {
             "local": [
