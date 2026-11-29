@@ -4,10 +4,12 @@ const NS = "http://www.w3.org/2000/svg";
 const MOVE_COST = 3;
 const PLATFORM_COST = 5;
 const TRANSFER_COST = 7;
+const WALK_COST = 9;
 
 const ROUTE_WIDTH = 7;
 const TRANSFER_WIDTH = 15;
 const TERMINAL_WIDTH = 13;
+const WALK_COLOR = "#999999";
 const DIM_STRENGTH = 0.2;
 const COVER_PAD = ROUTE_WIDTH * 2 + 1;
 const STROKE_STYLE = { fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" };
@@ -57,6 +59,15 @@ for (const [line, { services, oneway }] of Object.entries(lines)) {
             if (!list) occurrences.set(station, (list = []));
             list.push({ line, service, i, key: `${station}|${line}|${service}${indexed ? `|${i}` : ""}` });
         });
+    }
+}
+const walks = new Map();
+for (const [id, { walk } = {}] of Object.entries(stations)) {
+    for (const other of walk ?? []) {
+        for (const [a, b] of [[id, other], [other, id]]) {
+            if (!walks.has(a)) walks.set(a, new Set());
+            walks.get(a).add(b);
+        }
     }
 }
 const neighborCache = new Map();
@@ -331,7 +342,7 @@ else {
             covers.push({ el: cover, box: bounds(el, COVER_PAD) });
         }
         lineGroups.push({
-            color: bodies[0]?.stroke,
+            colors: new Set(bodies.map(({ stroke }) => stroke)),
             bodies: bodies.map(({ el, width }) => ({ el, hit: bounds(el, width / 2 + 1, true) })),
             covers,
         });
@@ -342,7 +353,7 @@ else {
         let best = -1, bestCount = -1;
         for (let i = 0; i < lineGroups.length; i++) {
             const group = lineGroups[i];
-            if (group.color !== rgbOf[line]) continue;
+            if (!group.colors.has(rgbOf[line])) continue;
             let count = 0;
             for (const [x, y, p] of points) {
                 for (const { el, hit } of group.bodies) {
@@ -584,6 +595,9 @@ function showRoute(departure, destination) {
             const here = occurrences.get(station) ?? [];
             const found = new Map();
             for (const o of here) if (o.key !== cur) found.set(o.key, o.line === line ? PLATFORM_COST : TRANSFER_COST);
+            for (const other of walks.get(station) ?? []) {
+                for (const o of occurrences.get(other) ?? []) if (!(found.get(o.key) <= WALK_COST)) found.set(o.key, WALK_COST);
+            }
 
             const indexes = at === undefined ? here.filter((o) => o.line === line && o.service === service).map((o) => o.i) : [Number(at)];
             for (const i of indexes) {
@@ -640,55 +654,72 @@ function showRoute(departure, destination) {
     const list = document.createElement("div");
     list.append(`Total: ${Math.floor(total / 60)}h ${Math.floor(total % 60)}m ${Math.floor(total * 60 % 60)}s`);
 
-    for (let i = 0; i < path.length; i++) {
+    const segments = [];
+    for (const [id, line, service] of path) {
+        const last = segments.at(-1);
+        const end = last?.stations.at(-1);
+        if (last && !last.walk && last.line === line && last.service === service && end !== id) {
+            last.stations.push(id);
+            continue;
+        }
+        if (last && end !== id) segments.push({ walk: true, stations: [end, id] });
+        segments.push({ line, service, stations: [id] });
+    }
+    const shownSegments = segments.length > 1 ? segments.filter((s) => s.walk || s.stations.length > 1) : segments;
+
+    for (const segment of shownSegments) {
         const stationList = document.createElement("div");
-        for (; i < path.length; i++) {
-            const id = path[i][0];
+        for (const id of segment.stations) {
             const { st, en } = stations[id] ?? {};
             const row = document.createElement("span");
             row.className = "station-row";
             row.textContent = [st, en].filter(Boolean).join(" ") || id;
             stationList.append(row);
-            if (i === path.length - 1 || id === path[i + 1][0]) break;
         }
-
-        const [, line, service] = path[i];
-        const lineData = lines[line];
-        const color = lineData.color;
         const count = stationList.childElementCount;
         const h = 32 * count;
-
         const diagram = svgEl("svg", { width: "2rem", height: `${2 * count}rem`, viewBox: `0 0 32 ${h}` });
-        diagram.append(svgEl("path", { d: `M16 16V${h - 16}`, fill: "none", stroke: color, "stroke-width": 8 }));
-        const subcolor = lineData.subcolor?.[service];
-        if (subcolor !== undefined) {
-            diagram.append(svgEl("path", {
-                d: `M8 24V${h - 24}`, fill: "none", stroke: subcolor, "stroke-width": 2, "stroke-linecap": "round",
-            }));
-        }
-        for (let j = 0; j < count; j++) {
-            const cy = 32 * j + 16;
-            diagram.append(svgEl("circle", j === 0 || j === count - 1
-                ? { cx: 16, cy, r: 6, fill: "white", stroke: color, "stroke-width": 4 }
-                : { cx: 20, cy, r: 4, fill: "white" }));
-        }
-
-        const icon = document.createElement("div");
-        const [iconClass, iconMode, iconText = ""] = lineData.icon ?? [];
-        if (iconClass) icon.classList.add(iconClass);
-        if (iconMode === "background") icon.style.backgroundColor = color;
-        if (iconMode === "outline" || iconMode === "text") icon.style.outlineColor = color;
-        if (iconMode === "text") icon.style.color = color;
-        icon.append(iconText);
-
         const header = document.createElement("div");
         header.className = "line-row";
-        header.append(icon, `${lineData.st ?? line} ${lineData.en ?? ""}`.trim());
+        const icon = document.createElement("div");
+
+        if (segment.walk) {
+            diagram.append(svgEl("path", {
+                d: `M16 16V${h - 16}`, fill: "none", stroke: WALK_COLOR, "stroke-width": 4, "stroke-dasharray": "2 6", "stroke-linecap": "round",
+                "stroke-dashoffset": (8 - ((h - 32) / 2 - 1) % 8) % 8,
+            }));
+            for (const cy of [16, h - 16]) diagram.append(svgEl("circle", { cx: 16, cy, r: 6, fill: "white", stroke: WALK_COLOR, "stroke-width": 4 }));
+        } else {
+            const { line, service } = segment;
+            const lineData = lines[line];
+            const color = lineData.color;
+            diagram.append(svgEl("path", { d: `M16 16V${h - 16}`, fill: "none", stroke: color, "stroke-width": 8 }));
+            const subcolor = lineData.subcolor?.[service];
+            if (subcolor !== undefined) {
+                diagram.append(svgEl("path", {
+                    d: `M8 24V${h - 24}`, fill: "none", stroke: subcolor, "stroke-width": 2, "stroke-linecap": "round",
+                }));
+            }
+            for (let j = 0; j < count; j++) {
+                const cy = 32 * j + 16;
+                diagram.append(svgEl("circle", j === 0 || j === count - 1
+                    ? { cx: 16, cy, r: 6, fill: "white", stroke: color, "stroke-width": 4 }
+                    : { cx: 20, cy, r: 4, fill: "white" }));
+            }
+            const [iconClass, iconMode, iconText = ""] = lineData.icon ?? [];
+            if (iconClass) icon.classList.add(iconClass);
+            if (iconMode === "background") icon.style.backgroundColor = color;
+            if (iconMode === "outline" || iconMode === "text") icon.style.outlineColor = color;
+            if (iconMode === "text") icon.style.color = color;
+            icon.append(iconText);
+            header.append(icon, `${lineData.st ?? line} ${lineData.en ?? ""}`.trim());
+        }
 
         const box = document.createElement("div");
-        box.className = "line-box";
+        box.className = segment.walk ? "line-box walk-box" : "line-box";
         box.append(diagram, stationList);
-        list.append(header, box);
+        if (segment.walk) list.append(box);
+        else list.append(header, box);
     }
 
     result.replaceChildren(list);
@@ -926,11 +957,16 @@ function highlightRoute(path) {
         if (legend.getAttribute("style") === "") legend.removeAttribute("style");
     } else {
         const rides = new Map();
+        const walked = [];
         const passed = new Set(path.map(([station]) => station));
         for (let i = 1; i < path.length; i++) {
             const [a, line, service, ai] = path[i - 1];
             const [b, nextLine, nextService, bi] = path[i];
-            if (line !== nextLine || service !== nextService || a === b) continue;
+            if (a !== b && (line !== nextLine || service !== nextService)) {
+                walked.push([a, b]);
+                continue;
+            }
+            if (a === b) continue;
 
             const lineData = lines[line];
             let stops;
@@ -1032,11 +1068,25 @@ function highlightRoute(path) {
 
         for (const station of passed) {
             const count = platformsOf.get(station)?.length ?? 0;
-            const width = count > 1 ? TRANSFER_WIDTH : count === 1 && terminals.has(station) ? TERMINAL_WIDTH : 0;
+            const width = count > 1 || (count === 1 && walks.has(station)) ? TRANSFER_WIDTH : count === 1 && terminals.has(station) ? TERMINAL_WIDTH : 0;
             if (width === 0) continue;
             const d = stationShape(station);
             holes.push(svgEl("path", { ...STROKE_STYLE, d, stroke: "white", "stroke-width": width }));
             mask.push(svgEl("path", { ...STROKE_STYLE, d, stroke: "black", "stroke-width": width }));
+        }
+
+        for (const [a, b] of walked) {
+            let best = null;
+            for (const p of platformsOf.get(a) ?? []) {
+                for (const q of platformsOf.get(b) ?? []) {
+                    const distance = Math.hypot(p[0] - q[0], p[1] - q[1]);
+                    if (best === null || distance < best[0]) best = [distance, p, q];
+                }
+            }
+            if (best === null) continue;
+            const d = pathOf([best[1], best[2]]);
+            holes.push(svgEl("path", { ...STROKE_STYLE, d, stroke: "white", "stroke-width": ROUTE_WIDTH }));
+            mask.push(svgEl("path", { ...STROKE_STYLE, d, stroke: "black", "stroke-width": ROUTE_WIDTH }));
         }
 
         fogMask.replaceChildren(...mask);
