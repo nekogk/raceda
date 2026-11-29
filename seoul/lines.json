@@ -741,7 +741,7 @@
         "dwells": { "local": 0.99, "homaesil": 0.99 }
     },
     "AREX": {
-        "st": "공항철도", "en": "AREX", "color": "#1887C3",
+        "st": "인천국제공항철도", "en": "AREX", "color": "#1887C3",
         "icon": ["kr1-icon", "background", "공항"],
         "services": {
             "local": [
