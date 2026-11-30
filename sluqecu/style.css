@@ -5,9 +5,9 @@
 }
 
 .hy-icon,
-.sq-icon,
-.sl-icon,
-.mt-icon {
+.sq1-icon,
+.sq2-icon,
+.sl-icon {
     text-align: center;
     width: 1.5rem;
     height: 1.5rem;
@@ -17,15 +17,24 @@
     color: #ffffff;
 }
 
+.sq1-icon,
+.sq2-icon {
+    line-height: 1.625rem;
+    font-size: 1.5rem;
+}
+
+.sq2-icon {
+    width: 2rem;
+    margin: 0.25rem 0;
+    transform: scaleX(0.75);
+}
+
 .hy-icon,
-.sl-icon,
-.mt-icon {
+.sl-icon {
     outline: 2px solid;
     outline-offset: -2px;
     color: #000000;
 }
 
-.sl-icon,
-.mt-icon { font-family: 'HWKT'; }
+.sl-icon { font-family: 'HWKT'; }
 .hy-icon { border-radius: 25%; }
-.mt-icon { background-color: #F3BA4B; }

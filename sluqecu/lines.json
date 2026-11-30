@@ -424,7 +424,7 @@
     },
     "SQ1": {
         "st": "大脉線", "en": "Tobarye Line", "color": "#376440",
-        "icon": ["sq-icon", "background", "1"],
+        "icon": ["sq1-icon", "background", "1"],
         "services": {
             "local": [
                 "SQ106", "SQ107", "SQ108", "SQ109", "HY13485", "SQ111", "SQ112", "SQ113", "SQ114", "SQ115",
@@ -503,7 +503,7 @@
     },
     "SQ2": {
         "st": "京心線", "en": "Zshashizu Line", "color": "#CA2A28",
-        "icon": ["sq-icon", "background", "2"],
+        "icon": ["sq1-icon", "background", "2"],
         "services": {
             "local": [
                 "SQ214", "SQ215", "HY20484", "SQ217", "SQ218", "HY20485", "SQ220", "HY20486", "SQ222", "HY20487",
@@ -575,7 +575,7 @@
     },
     "SQ3": {
         "st": "三元線", "en": "Lesayu Line", "color": "#F3BA4B", "loop": 57.3,
-        "icon": ["sq-icon", "background", "3"],
+        "icon": ["sq1-icon", "background", "3"],
         "services": {
             "local": [
                 "HY11508", "SQ302", "SQ303", "SQ304", "SQ261", "HY22493", "SQ307", "SQ308", "SQ309", "SQ310",
@@ -651,7 +651,7 @@
     },
     "SQ4": {
         "st": "空港線", "en": "Hoker Line", "color": "#309AD6",
-        "icon": ["sq-icon", "background", "4"],
+        "icon": ["sq1-icon", "background", "4"],
         "services": {
             "local": [
                 "SQ417", "SQ418", "SQ419", "SQ420", "SQ421", "SQ422", "HY13992", "HY15507", "SQ425", "SQ426",
@@ -723,7 +723,7 @@
     },
     "SQ5": {
         "st": "江浦線", "en": "Bigosefu Line", "color": "#EF8AA4",
-        "icon": ["sq-icon", "background", "5"],
+        "icon": ["sq1-icon", "background", "5"],
         "services": {
             "local": [
                 "HY10467", "SQ501", "SQ502", "SQ503", "SQ504", "SQ505", "SQ506", "SQ507", "HY14503", "SQ509",
@@ -799,7 +799,7 @@
     },
     "SQ6": {
         "st": "南北線", "en": "Crererube Line", "color": "#A1C158",
-        "icon": ["sq-icon", "background", "6"],
+        "icon": ["sq1-icon", "background", "6"],
         "services": {
             "local": [
                 "SQ641", "SQ642", "SQ643", "SQ644", "SQ645", "SQ326", "SQ647", "SQ648", "SQ649", "SQ550",
@@ -854,7 +854,7 @@
     },
     "SQ7": {
         "st": "㒱家線", "en": "Rushimis Line", "color": "#EC7C14",
-        "icon": ["sq-icon", "background", "7"],
+        "icon": ["sq1-icon", "background", "7"],
         "services": {
             "local": [
                 "SQ737", "SQ738", "SQ739", "SQ740", "SQ741", "SQ742", "SQ743", "SQ228", "SQ745", "SQ746",
@@ -906,7 +906,7 @@
     },
     "SQ8": {
         "st": "近隣街線", "en": "Jiriqe Line", "color": "#D69D5D",
-        "icon": ["sq-icon", "background", "8"],
+        "icon": ["sq1-icon", "background", "8"],
         "services": {
             "local": [
                 "SQ683", "SQ800", "SQ801", "HY22004", "SQ803", "SQ804", "SQ805", "SQ806", "SQ807", "SQ808",
@@ -974,7 +974,7 @@
     },
     "SQ9": {
         "st": "東西線", "en": "Xigoshabus Line", "color": "#004789",
-        "icon": ["sq-icon", "background", "9"],
+        "icon": ["sq1-icon", "background", "9"],
         "services": {
             "local": [
                 "SQ922", "SQ923", "SQ924", "SQ925", "SQ926", "HY13496", "SQ928", "SQ929", "SQ930", "SQ931",
@@ -1031,7 +1031,7 @@
     },
     "SQ10": {
         "st": "延浦線", "en": "Cezsefu Line", "color": "#60499B",
-        "icon": ["sq-icon", "background", "10"],
+        "icon": ["sq2-icon", "background", "10"],
         "services": {
             "local": [
                 "SQ1025", "SQ1026", "SQ113", "SQ1028", "SQ1029", "SQ1030", "SQ1031", "HY20480", "SQ1033", "SQ1034",
@@ -1074,7 +1074,7 @@
     },
     "SQ11": {
         "st": "黒承線", "en": "Xyaghesocer Line", "color": "#7D5439",
-        "icon": ["sq-icon", "background", "11"],
+        "icon": ["sq2-icon", "background", "11"],
         "services": {
             "local": [
                 "SQ1101", "SQ1102", "SQ1103", "SQ1104", "SQ1105", "SQ1106", "SQ1107", "SQ1108", "SQ1109", "SQ1110",
@@ -1142,7 +1142,7 @@
     },
     "SQ12": {
         "st": "抱湾線", "en": "Baresexwa Line", "color": "#48B892",
-        "icon": ["sq-icon", "background", "12"],
+        "icon": ["sq2-icon", "background", "12"],
         "services": {
             "local": [
                 "SQ546", "SQ138", "SQ835", "SQ1242", "SQ1243", "SQ443", "SQ1245", "SQ1246", "SQ960", "SQ1248",
@@ -1195,7 +1195,7 @@
     },
     "SQ13": {
         "st": "走保線", "en": "Xyazereda Line", "color": "#585DA1",
-        "icon": ["sq-icon", "background", "13"],
+        "icon": ["sq2-icon", "background", "13"],
         "services": {
             "local": [
                 "SQ647", "SQ1348", "SQ1349", "SQ1350", "SQ1351", "SQ1352", "SQ435", "SQ1049", "SQ949", "SQ1356",
@@ -1238,7 +1238,7 @@
     },
     "SQ14": {
         "st": "島谷線", "en": "Sanyaqesa Line", "color": "#6C1B1A",
-        "icon": ["sq-icon", "background", "14"],
+        "icon": ["sq2-icon", "background", "14"],
         "services": {
             "local": [
                 "SQ1432", "SQ1433", "SQ1434", "SQ1435", "SQ1436", "SQ1437", "SQ1438", "HY20487", "SQ1440", "SQ1441",
@@ -1570,8 +1570,8 @@
         "dwells": { "local": 0.5, "branch": 0.5 }
     },
     "MT": {
-        "st": "山茶軌道", "en": "Mutu Tram", "color": "#CA2A28",
-        "icon": ["mt-icon", "outline", "冬"],
+        "st": "山茶軌道", "en": "Mutu Tram", "color": "#DD908B",
+        "icon": ["sl-icon", "text", "冬"],
         "services": {
             "local": [
                 "SQ322", "MT27", "MT28", "MT29", "MT30", "MT31", "MT32", "MT33", "MT34", "MT35",

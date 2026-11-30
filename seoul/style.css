@@ -30,6 +30,11 @@
     line-height: 0.5rem;
 }
 
+.sm-icon {
+    line-height: 1.625rem;
+    font-size: 1.5rem;
+}
+
 .ui-icon,
 .gtx-icon { font-family: 'Saira'; }
 .kr1-icon { font-size: 0.75rem; }
