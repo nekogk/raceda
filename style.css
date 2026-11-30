@@ -182,17 +182,30 @@ button:hover { background-color: #eeeeee; }
 }
 
 body.home {
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
     align-items: center;
-    align-content: center;
     gap: 1rem;
-    padding: 1rem;
+    padding: 1rem 0;
     box-sizing: border-box;
+    overflow-x: auto;
 }
+
+html:has(body.home) { overflow: hidden; }
+
+body.home::before,
+body.home::after {
+    content: "";
+    flex: none;
+    width: 1px;
+    height: 1px;
+}
+
+.city:first-of-type { margin-left: auto; }
+.city:last-of-type { margin-right: auto; }
 
 .city {
     position: relative;
+    flex: none;
     display: block;
     width: 12rem;
     aspect-ratio: 1;
@@ -219,7 +232,7 @@ body.home {
     font-family: var(--sans-font);
     font-size: 1.5rem;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 0.25rem;
     opacity: 0;
     transition: opacity 0.2s ease;
 }
@@ -242,9 +255,6 @@ body.home {
 @media (max-width: 47.99rem) {
     body:not(.home) { display: block; overflow: hidden; }
     #map { position: fixed; inset: 0;}
-
-    .city { width: 8rem; }
-    .city-name { font-size: 1rem; letter-spacing: 2px; }
 
     #panel {
         position: fixed;
