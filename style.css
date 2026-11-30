@@ -308,3 +308,17 @@ body.home::after {
         touch-action: none;
     }
 }
+
+@media (pointer: coarse) {
+    body {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    input {
+        -webkit-user-select: text;
+        user-select: text;
+    }
+}
