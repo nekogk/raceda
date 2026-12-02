@@ -51,8 +51,6 @@ const SHEETS = ["peek", "half", "full"];
 let sheet = "peek";
 
 const occurrences = new Map();
-// 같은 노선·운행에 같은 역이 두 번 이상 나오면(꼬인 선형 등) 지나가는 순번마다 다른 승강장으로 본다.
-// 순환선(loop)의 처음·끝 역 중복은 한 바퀴 닫는 것이라 제외.
 const indexedServices = new Set();
 for (const [line, { services, oneway, loop }] of Object.entries(lines)) {
     for (const [service, stops] of Object.entries(services)) {
@@ -76,7 +74,6 @@ for (const [id, { walk } = {}] of Object.entries(stations)) {
 }
 const neighborCache = new Map();
 
-// positions 값은 [x, y] 또는 [[x, y], [x, y], ...] (한 운행에서 같은 역을 n번째로 지날 때 쓸 좌표).
 const pointsOf = (v) => (Array.isArray(v?.[0]) ? v : v ? [v] : []);
 function positionOf(lineData, service, id, nth = 0) {
     const list = pointsOf(lineData.servicePositions?.[service]?.[id] ?? lineData.positions?.[id]);
