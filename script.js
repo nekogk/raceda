@@ -51,9 +51,13 @@ const SHEETS = ["peek", "half", "full"];
 let sheet = "peek";
 
 const occurrences = new Map();
-for (const [line, { services, oneway }] of Object.entries(lines)) {
+// 같은 노선·운행에 같은 역이 두 번 이상 나오면(꼬인 선형 등) 지나가는 순번마다 다른 승강장으로 본다.
+// 순환선(loop)의 처음·끝 역 중복은 한 바퀴 닫는 것이라 제외.
+const indexedServices = new Set();
+for (const [line, { services, oneway, loop }] of Object.entries(lines)) {
     for (const [service, stops] of Object.entries(services)) {
-        const indexed = oneway?.[service] !== undefined;
+        const indexed = oneway?.[service] !== undefined || (!loop && new Set(stops).size < stops.length);
+        if (indexed) indexedServices.add(`${line}|${service}`);
         stops.forEach((station, i) => {
             let list = occurrences.get(station);
             if (!list) occurrences.set(station, (list = []));
@@ -71,6 +75,13 @@ for (const [id, { walk } = {}] of Object.entries(stations)) {
     }
 }
 const neighborCache = new Map();
+
+// positions 값은 [x, y] 또는 [[x, y], [x, y], ...] (한 운행에서 같은 역을 n번째로 지날 때 쓸 좌표).
+const pointsOf = (v) => (Array.isArray(v?.[0]) ? v : v ? [v] : []);
+function positionOf(lineData, service, id, nth = 0) {
+    const list = pointsOf(lineData.servicePositions?.[service]?.[id] ?? lineData.positions?.[id]);
+    return list[Math.min(nth, list.length - 1)];
+}
 
 let suggestInput = null;
 let suggestIndex = -1;
@@ -198,10 +209,12 @@ else {
 
     for (const lineData of Object.values(lines)) {
         for (const positions of [lineData.positions ?? {}, ...Object.values(lineData.servicePositions ?? {})]) {
-            for (const [id, [x, y]] of Object.entries(positions)) {
-                platforms.push([x, y, id]);
-                if (!platformsOf.has(id)) platformsOf.set(id, []);
-                platformsOf.get(id).push([x, y]);
+            for (const [id, value] of Object.entries(positions)) {
+                for (const [x, y] of pointsOf(value)) {
+                    platforms.push([x, y, id]);
+                    if (!platformsOf.has(id)) platformsOf.set(id, []);
+                    platformsOf.get(id).push([x, y]);
+                }
             }
         }
     }
@@ -349,7 +362,7 @@ else {
     }
 
     for (const [line, lineData] of Object.entries(lines)) {
-        const points = Object.values(lineData.positions ?? {}).map(([x, y]) => [x, y, new DOMPoint(x, y)]);
+        const points = Object.values(lineData.positions ?? {}).flatMap(pointsOf).map(([x, y]) => [x, y, new DOMPoint(x, y)]);
         let best = -1, bestCount = -1;
         for (let i = 0; i < lineGroups.length; i++) {
             const group = lineGroups[i];
@@ -614,7 +627,7 @@ function showRoute(departure, destination) {
                     } else {
                         cost = distance / (velocities?.[service] ?? 1) + (dwells?.[service] ?? 1);
                     }
-                    found.set(`${stops[j]}|${line}|${service}${ranges !== undefined ? `|${j}` : ""}`, cost);
+                    found.set(`${stops[j]}|${line}|${service}${indexedServices.has(`${line}|${service}`) ? `|${j}` : ""}`, cost);
                 }
             }
             neighbors = [...found];
@@ -969,11 +982,15 @@ function highlightRoute(path) {
             if (a === b) continue;
 
             const lineData = lines[line];
-            let stops;
+            let stops, nths = null;
             if (bi !== undefined) {
                 const all = lineData.services[service];
                 const from = Number(ai), to = Number(bi);
-                stops = from <= to ? all.slice(from, to + 1) : all.slice(to, from + 1).reverse();
+                const ks = [];
+                for (let k = Math.min(from, to); k <= Math.max(from, to); k++) ks.push(k);
+                if (from > to) ks.reverse();
+                stops = ks.map((k) => all[k]);
+                nths = ks.map((k) => all.slice(0, k).filter((x) => x === all[k]).length);
             } else {
                 stops = [a, b];
                 for (const list of Object.values(lineData.services)) {
@@ -999,8 +1016,8 @@ function highlightRoute(path) {
             const points = [];
             for (let j = 1; j < stops.length; j++) {
                 const s = stops[j - 1], t = stops[j];
-                const ps = lineData.servicePositions?.[service]?.[s] ?? lineData.positions?.[s];
-                const pt = lineData.servicePositions?.[service]?.[t] ?? lineData.positions?.[t];
+                const ps = positionOf(lineData, service, s, nths?.[j - 1]);
+                const pt = positionOf(lineData, service, t, nths?.[j]);
                 if (!ps || !pt) continue;
                 const bends = lineData.bends?.[`${s}|${t}`] ?? [...(lineData.bends?.[`${t}|${s}`] ?? [])].reverse();
                 points.push(ps, ...bends, pt);
