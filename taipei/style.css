@@ -1,3 +1,5 @@
+:root { --sans-font: 'sansLa', 'sansSc', sans-serif; }
+
 .tp-icon {
     text-align: center;
     width: 1.5rem;

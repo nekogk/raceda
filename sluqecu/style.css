@@ -4,6 +4,8 @@
   font-weight: 700;
 }
 
+:root { --sans-font: 'sansLa', 'sansRm', 'sansSc', sans-serif; }
+
 .hy-icon,
 .sq1-icon,
 .sq2-icon,
@@ -15,12 +17,6 @@
     line-height: 1.5rem;
     margin: 0.25rem;
     color: #ffffff;
-}
-
-.sq1-icon,
-.sq2-icon {
-    line-height: 1.625rem;
-    font-size: 1.5rem;
 }
 
 .sq2-icon {
@@ -36,5 +32,7 @@
     color: #000000;
 }
 
+.sq1-icon,
+.sq2-icon { font-size: 1.5rem; }
 .sl-icon { font-family: 'HWKT'; }
 .hy-icon { border-radius: 25%; }

@@ -1,16 +1,12 @@
-@font-face {
-  font-family: 'Saira';
-  src: url(../fonts/Saira.ttf) format('truetype');
-  font-weight: 700;
-}
+:root { --sans-font: 'sansLa', sans-serif; }
 
 .sm-icon,
 .ui-icon,
-.gtx-icon,
 .kr1-icon,
 .kr2-icon,
 .kr3-icon,
-.kr4-icon {
+.kr4-icon,
+.kr6-icon {
     text-align: center;
     width: 1.5rem;
     height: 1.5rem;
@@ -20,9 +16,8 @@
     color: #ffffff;
 }
 
-.gtx-icon,
-.kr3-icon,
-.kr4-icon {
+.kr4-icon,
+.kr6-icon {
     white-space: pre-line;
     height: 1rem;
     padding: 0.25rem 0;
@@ -30,13 +25,7 @@
     line-height: 0.5rem;
 }
 
-.sm-icon {
-    line-height: 1.625rem;
-    font-size: 1.5rem;
-}
-
-.ui-icon,
-.gtx-icon { font-family: 'Saira'; }
-.kr1-icon { font-size: 0.75rem; }
-.kr2-icon { font-size: 0.5rem; }
-.kr4-icon { font-size: 0.375rem; }
+.sm-icon { font-size: 1.5rem; }
+.kr2-icon { font-size: 0.75rem; }
+.kr3-icon { font-size: 0.5rem; }
+.kr6-icon { font-size: 0.375rem; }

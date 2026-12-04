@@ -553,7 +553,7 @@
     },
     "GJ": {
         "st": "경의·중앙선", "en": "Gyeongui–Jungang Line", "color": "#74BD9D",
-        "icon": ["kr3-icon", "background", "경의\n중앙"],
+        "icon": ["kr4-icon", "background", "경의\n중앙"],
         "services": {
             "local": [
                 "K335", "K334", "K333", "K331", "K330", "K329", "K328", "K327", "K326", "K325",
@@ -638,7 +638,7 @@
     },
     "SB": {
         "st": "수인·분당선", "en": "Suin–Bundang Line", "color": "#EFB817",
-        "icon": ["kr3-icon", "background", "수인\n분당"],
+        "icon": ["kr4-icon", "background", "수인\n분당"],
         "services": {
             "local": [
                 "124", "208", "K211", "K212", "730", "927", "220", "K216", "344", "K218",
@@ -704,7 +704,7 @@
     },
     "SBD": {
         "st": "신분당선", "en": "Shinbundang Line", "color": "#C51743",
-        "icon": ["kr2-icon", "background", "신분당"],
+        "icon": ["kr3-icon", "background", "신분당"],
         "services": {
             "local": [
                 "135", "SBD-01", "SBD-02", "337", "732", "925", "222", "342", "D9", "D10",
@@ -742,7 +742,7 @@
     },
     "AREX": {
         "st": "인천국제공항철도", "en": "AREX", "color": "#1887C3",
-        "icon": ["kr1-icon", "background", "공항"],
+        "icon": ["kr2-icon", "background", "공항"],
         "services": {
             "local": [
                 "133", "529", "239", "618", "905", "512", "A06", "A07", "A071", "A072",
@@ -773,7 +773,7 @@
     },
     "GC": {
         "st": "경춘선", "en": "Gyeongchun Line", "color": "#18876E",
-        "icon": ["kr1-icon", "background", "경춘"],
+        "icon": ["kr2-icon", "background", "경춘"],
         "services": {
             "local": [
                 "P140", "P139", "P138", "P137", "P136", "P135", "P134", "P133", "P132", "P131",
@@ -816,7 +816,7 @@
     },
     "GG": {
         "st": "경강선", "en": "Gyeonggang Line", "color": "#084F9A",
-        "icon": ["kr1-icon", "background", "경강"],
+        "icon": ["kr2-icon", "background", "경강"],
         "services": {
             "local": [
                 "K266", "K265", "K264", "K263", "K262", "K261", "K260", "GG-01", "S22", "GG-02",
@@ -854,7 +854,7 @@
     },
     "SH": {
         "st": "서해선", "en": "Seohae Line", "color": "#8ABA28",
-        "icon": ["kr1-icon", "background", "서해"],
+        "icon": ["kr2-icon", "background", "서해"],
         "services": {
             "local": [
                 "K329", "K328", "K327", "K326", "K325", "K324", "K323", "314", "K321", "512",
@@ -886,7 +886,7 @@
     },
     "GTXA": {
         "st": "광역급행철도 A선", "en": "GTX Line A", "color": "#945F8C",
-        "icon": ["gtx-icon", "background", "GTX\nA"],
+        "icon": ["kr4-icon", "background", "GTX\nA"],
         "services": {
             "local": [
                 "X101", "X102", "314", "GTXA-01", "321", "133", "219", "349", "K410", "K235",
@@ -912,7 +912,7 @@
     },
     "GTXB": {
         "st": "광역급행철도 B선", "en": "GTX Line B", "color": "#19ABAE",
-        "icon": ["gtx-icon", "background", "GTX\nB"],
+        "icon": ["kr4-icon", "background", "GTX\nB"],
         "services": {
             "local": [
                 "I136", "GTXB-01", "I124", "152", "752", "140", "526", "135", "133", "124",
@@ -941,7 +941,7 @@
     },
     "GTXC": {
         "st": "광역급행철도 C선", "en": "GTX Line C", "color": "#E3544E",
-        "icon": ["gtx-icon", "background", "GTX\nC"],
+        "icon": ["kr4-icon", "background", "GTX\nC"],
         "services": {
             "local": [
                 "105", "110", "116", "119", "124", "208", "219", "342", "439", "440",
@@ -972,7 +972,7 @@
     },
     "GTXD": {
         "st": "광역급행철도 D선", "en": "GTX Line D", "color": "#BD257A",
-        "icon": ["gtx-icon", "background", "GTX\nD"],
+        "icon": ["kr4-icon", "background", "GTX\nD"],
         "services": {
             "local": [
                 "693", "I108", "A06", "GTXD-01", "752", "GTXD-02", "P142", "230", "226", "222",
@@ -1015,7 +1015,7 @@
     },
     "GTXE": {
         "st": "광역급행철도 E선", "en": "GTX Line E", "color": "#6F4827",
-        "icon": ["gtx-icon", "background", "GTX\nE"],
+        "icon": ["kr4-icon", "background", "GTX\nE"],
         "services": {
             "local": [
                 "A11", "A10", "A09", "GTXD-03", "L7-11", "I211", "I116", "GTXD-01", "909", "618",
@@ -1045,7 +1045,7 @@
     },
     "GTXF": {
         "st": "광역급행철도 F선", "en": "GTX Line F", "color": "#379D44",
-        "icon": ["gtx-icon", "background", "GTX\nF"],
+        "icon": ["kr4-icon", "background", "GTX\nF"],
         "services": {
             "local": [
                 "L9-07", "K126", "L3-04"
@@ -1065,7 +1065,7 @@
     },
     "SAS": {
         "st": "신안산선", "en": "Sinansan Line", "color": "#E34938",
-        "icon": ["kr2-icon", "background", "신안산"],
+        "icon": ["kr3-icon", "background", "신안산"],
         "services": {
             "local": [
                 "SAS-01", "SAS-02", "450", "SAS-03", "SAS-04", "SAS-05", "P144-1", "P145", "SAS-06", "SAS-07",
@@ -1104,7 +1104,7 @@
     },
     "DI": {
         "st": "동탄인덕원선", "en": "Dongtan–Indeogwon Line", "color": "#4D8679",
-        "icon": ["kr3-icon", "background", "동탄\n인덕원"],
+        "icon": ["kr4-icon", "background", "동탄\n인덕원"],
         "services": {
             "local": [
                 "440", "DI-01", "DI-02", "DI-03", "DI-04", "DI-05", "DI-06", "SBD-03", "DI-07", "DI-08",
@@ -1134,7 +1134,7 @@
     },
     "DH": {
         "st": "대장홍대선", "en": "Daejang–Hongdae Line", "color": "#6F7E8D",
-        "icon": ["kr3-icon", "background", "대장\n홍대"],
+        "icon": ["kr4-icon", "background", "대장\n홍대"],
         "services": {
             "local": [
                 "239", "DH-01", "DH-02", "DH-03", "907", "DH-04", "517", "DH-05", "DH-06", "S14",
@@ -1160,7 +1160,7 @@
     },
     "IC1": {
         "st": "인천 1호선", "en": "Incheon Line 1", "color": "#7196C4",
-        "icon": ["kr2-icon", "background", "인천1"],
+        "icon": ["kr3-icon", "background", "인천1"],
         "services": {
             "local": [
                 "I107", "I108", "I109", "A06", "I111", "I112", "I113", "I114", "I115", "I116",
@@ -1197,7 +1197,7 @@
     },
     "IC2": {
         "st": "인천 2호선", "en": "Incheon Line 2", "color": "#EC9D51",
-        "icon": ["kr2-icon", "background", "인천2"],
+        "icon": ["kr3-icon", "background", "인천2"],
         "services": {
             "local": [
                 "I201", "I202", "I203", "I204", "I205", "I206", "A07", "I208", "I209", "I210",
@@ -1238,7 +1238,7 @@
     },
     "UI": {
         "st": "우이신설선", "en": "Ui LRT", "color": "#B1BD51",
-        "icon": ["ui-icon", "background", "UI"],
+        "icon": ["kr1-icon", "background", "UI"],
         "services": {
             "local": [
                 "941", "942", "943", "944", "945", "946", "947", "948", "949", "950",
@@ -1268,7 +1268,7 @@
     },
     "SL": {
         "st": "신림선", "en": "Sillim Line", "color": "#6383BF",
-        "icon": ["kr1-icon", "background", "신림"],
+        "icon": ["kr2-icon", "background", "신림"],
         "services": {
             "local": [
                 "916", "137", "S403", "742", "S405", "S406", "S407", "230", "S409", "S410",
@@ -1293,7 +1293,7 @@
     },
     "UJB": {
         "st": "의정부 경전철", "en": "U Line", "color": "#E99713",
-        "icon": ["kr2-icon", "background", "의정부"],
+        "icon": ["kr3-icon", "background", "의정부"],
         "services": {
             "local": [
                 "U110", "111", "U112", "U113", "U114", "U115", "U117", "U118", "U119", "U120",
@@ -1322,7 +1322,7 @@
     },
     "YI": {
         "st": "용인 경전철", "en": "Everline", "color": "#55A534",
-        "icon": ["kr1-icon", "background", "용인"],
+        "icon": ["kr2-icon", "background", "용인"],
         "services": {
             "local": [
                 "K237", "Y111", "Y112", "Y113", "Y114", "Y115", "Y116", "Y117", "Y118", "Y119",
@@ -1348,7 +1348,7 @@
     },
     "GP": {
         "st": "김포 골드라인", "en": "Gimpo Goldline", "color": "#A88321",
-        "icon": ["kr1-icon", "background", "김포"],
+        "icon": ["kr2-icon", "background", "김포"],
         "services": {
             "local": [
                 "690", "691", "692", "693", "694", "695", "696", "697", "698", "512"
@@ -1372,7 +1372,7 @@
     },
     "WS": {
         "st": "위례신사선", "en": "Wirye–Sinsa Line", "color": "#6F7E8D",
-        "icon": ["kr3-icon", "background", "위례\n신사"],
+        "icon": ["kr4-icon", "background", "위례\n신사"],
         "services": {
             "local": [
                 "337", "WS-01", "WS-02", "729", "219", "346", "WS-03", "350", "WS-04", "WS-05"
@@ -1396,7 +1396,7 @@
     },
     "WG": {
         "st": "위례과천선", "en": "Wirye–Gwacheon Line", "color": "#6F7E8D",
-        "icon": ["kr3-icon", "background", "위례\n과천"],
+        "icon": ["kr4-icon", "background", "위례\n과천"],
         "services": {
             "local": [
                 "439", "WG-01", "WG-02", "WG-03", "D9", "K218", "349", "WG-04", "WG-05", "820",
@@ -1426,7 +1426,7 @@
     },
     "SBU": {
         "st": "서부선", "en": "Seobu Line", "color": "#6F7E8D",
-        "icon": ["kr1-icon", "background", "서부"],
+        "icon": ["kr2-icon", "background", "서부"],
         "services": {
             "local": [
                 "SBU-01", "315", "SBU-02", "SBU-03", "SBU-04", "GTXA-01", "SBU-05", "SBU-06", "616", "SBU-07",
@@ -1460,7 +1460,7 @@
     },
     "MM": {
         "st": "면목선", "en": "Myeonmok Line", "color": "#6F7E8D",
-        "icon": ["kr1-icon", "background", "면목"],
+        "icon": ["kr2-icon", "background", "면목"],
         "services": {
             "local": [
                 "124", "MM-01", "MM-02", "MM-03", "MM-04", "721", "MM-05", "MM-06", "MM-07", "648"
@@ -1484,7 +1484,7 @@
     },
     "DB": {
         "st": "동북선", "en": "Dongbuk Line", "color": "#8E1D33",
-        "icon": ["kr1-icon", "background", "동북"],
+        "icon": ["kr2-icon", "background", "동북"],
         "services": {
             "local": [
                 "208", "DB-01", "125", "640", "DB-02", "DB-03", "416", "DB-04", "DB-05", "DB-06",
@@ -1512,7 +1512,7 @@
     },
     "WR": {
         "st": "위례선", "en": "Wirye Line", "color": "#7B84C0",
-        "icon": ["kr1-icon", "background", "위례"],
+        "icon": ["kr2-icon", "background", "위례"],
         "services": {
             "local": [
                 "P555", "WR-01", "WR-02", "WR-03", "WR-04", "WR-05", "WS-05", "WR-06", "WR-07", "820"
@@ -1538,7 +1538,7 @@
     },
     "DT1": {
         "st": "동탄 도시철도 A", "en": "Dongtan Metro A", "color": "#EA5212",
-        "icon": ["kr1-icon", "background", "동탄"],
+        "icon": ["kr2-icon", "background", "동탄"],
         "services": {
             "local": [
                 "K241", "DT1-01", "DT1-02", "DT1-03", "DT1-04", "DT1-05", "DT1-06", "DT1-07", "X111", "DT1-08",
@@ -1567,7 +1567,7 @@
     },
     "DT2": {
         "st": "동탄 도시철도 B", "en": "Dongtan Metro B", "color": "#EA5212",
-        "icon": ["kr1-icon", "background", "동탄"],
+        "icon": ["kr2-icon", "background", "동탄"],
         "services": {
             "local": [
                 "P157", "DT2-01", "DT2-02", "DT2-03", "L1-04", "DT2-04", "DT2-05", "X111", "DT2-06", "DT2-07",
@@ -1597,7 +1597,7 @@
     },
     "BY": {
         "st": "부평연안부두선", "en": "Bupyeong–Yeonanbudu Line", "color": "#6F7E8D",
-        "icon": ["kr4-icon", "background", "부평\n연안부두"],
+        "icon": ["kr6-icon", "background", "부평\n연안부두"],
         "services": {
             "local": [
                 "152", "BY-01", "BY-02", "BY-03", "BY-04", "BY-05", "BY-06", "BY-07", "BY-08", "BY-09",
@@ -1630,7 +1630,7 @@
     },
     "JY": {
         "st": "제물포연안부두선", "en": "Jemulpo–Yeonanbudu Line", "color": "#6F7E8D",
-        "icon": ["kr4-icon", "background", "제물포\n연안부두"],
+        "icon": ["kr6-icon", "background", "제물포\n연안부두"],
         "services": {
             "local": [
                 "158", "JY-01", "JY-02", "K270", "JY-03", "JY-04", "BY-18", "BY-19", "BY-20", "BY-21",
@@ -1654,7 +1654,7 @@
     },
     "GS": {
         "st": "가좌송도선", "en": "Gajwa–Songdo Line", "color": "#8ABA28",
-        "icon": ["kr3-icon", "background", "가좌\n송도"],
+        "icon": ["kr4-icon", "background", "가좌\n송도"],
         "services": {
             "local": [
                 "I215", "GS-01", "158", "GS-02", "K269", "GS-03", "GS-04", "GS-05", "GS-06", "GS-07",
