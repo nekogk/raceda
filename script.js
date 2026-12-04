@@ -7,11 +7,9 @@ const TRANSFER_COST = 7;
 const WALK_COST = 9;
 
 const ROUTE_WIDTH = 7;
-const TRANSFER_WIDTH = 15;
 const TERMINAL_WIDTH = 13;
-const WALK_COLOR = "#999999";
-const DIM_STRENGTH = 0.2;
-const COVER_PAD = ROUTE_WIDTH * 2 + 1;
+const TRANSFER_WIDTH = 15;
+const DIM_STRENGTH = 0.25;
 const STROKE_STYLE = { fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" };
 const COVER_STYLE = { fill: "none", stroke: "white", "stroke-width": ROUTE_WIDTH };
 
@@ -351,7 +349,7 @@ else {
             const cover = el.cloneNode(false);
             cover.removeAttribute("class");
             for (const [k, v] of Object.entries(COVER_STYLE)) cover.setAttribute(k, v);
-            covers.push({ el: cover, box: bounds(el, COVER_PAD) });
+            covers.push({ el: cover, box: bounds(el, ROUTE_WIDTH) });
         }
         lineGroups.push({
             colors: new Set(bodies.map(({ stroke }) => stroke)),
@@ -385,7 +383,7 @@ else {
         const cover = el.cloneNode(false);
         cover.removeAttribute("class");
         for (const [k, v] of Object.entries(COVER_STYLE)) cover.setAttribute(k, v);
-        bridgeCovers.push({ color: stroke, middle: [mid.x, mid.y], cover, box: bounds(el, COVER_PAD) });
+        bridgeCovers.push({ color: stroke, middle: [mid.x, mid.y], cover, box: bounds(el, ROUTE_WIDTH) });
     }
 
     for (const { services, loop } of Object.values(lines)) {
@@ -697,10 +695,10 @@ function showRoute(departure, destination) {
 
         if (segment.walk) {
             diagram.append(svgEl("path", {
-                d: `M16 16V${h - 16}`, fill: "none", stroke: WALK_COLOR, "stroke-width": 4, "stroke-dasharray": "2 6", "stroke-linecap": "round",
+                d: `M16 16V${h - 16}`, fill: "none", stroke: "#999999", "stroke-width": 4, "stroke-dasharray": "2 6", "stroke-linecap": "round",
                 "stroke-dashoffset": (8 - ((h - 32) / 2 - 1) % 8) % 8,
             }));
-            for (const cy of [16, h - 16]) diagram.append(svgEl("circle", { cx: 16, cy, r: 6, fill: "white", stroke: WALK_COLOR, "stroke-width": 4 }));
+            for (const cy of [16, h - 16]) diagram.append(svgEl("circle", { cx: 16, cy, r: 6, fill: "white", stroke: "#999999", "stroke-width": 4 }));
         } else {
             const { line, service } = segment;
             const lineData = lines[line];
