@@ -763,7 +763,7 @@ function mapLayer(id) {
     return g;
 }
 
-function round2(v) {
+function round(v) {
     return +v.toFixed(2);
 }
 
@@ -793,18 +793,18 @@ function pathOf(points) {
         }
     }
 
-    let d = `M${round2(pts[0][0])} ${round2(pts[0][1])}`;
+    let d = `M${round(pts[0][0])} ${round(pts[0][1])}`;
     for (let i = 1; i < m; i++) {
         const [x, y] = pts[i];
         if (cut[i] === 0) {
-            d += `L${round2(x)} ${round2(y)}`;
+            d += `L${round(x)} ${round(y)}`;
             continue;
         }
         const [px, py] = pts[i - 1], [nx, ny] = pts[i + 1];
         const l1 = Math.hypot(x - px, y - py), l2 = Math.hypot(nx - x, ny - y);
         const r = cut[i] / Math.tan(Math.abs(turn[i]) / 2);
-        d += `L${round2(x - (x - px) / l1 * cut[i])} ${round2(y - (y - py) / l1 * cut[i])}`;
-        d += `A${round2(r)} ${round2(r)} 0 0 ${turn[i] > 0 ? 1 : 0} ${round2(x + (nx - x) / l2 * cut[i])} ${round2(y + (ny - y) / l2 * cut[i])}`;
+        d += `L${round(x - (x - px) / l1 * cut[i])} ${round(y - (y - py) / l1 * cut[i])}`;
+        d += `A${round(r)} ${round(r)} 0 0 ${turn[i] > 0 ? 1 : 0} ${round(x + (nx - x) / l2 * cut[i])} ${round(y + (ny - y) / l2 * cut[i])}`;
     }
     return d;
 }
