@@ -619,8 +619,10 @@ function showRoute(departure, destination) {
                     const raw = distances?.[to] - distances?.[from];
                     const distance = loop && raw < 0 ? loop + raw : raw;
                     let cost = MOVE_COST;
-                    if (Number.isNaN(distance) || distance <= 0) {
-                        if (DEBUG) console.warn(`${Number.isNaN(distance) ? "거리 정보 없음" : "거리가 음수임"}: ${line} ${service} ${from} → ${to}`);
+                    if (Number.isNaN(distance)) {
+                        if (DEBUG) console.warn(`거리 정보 없음: ${from} → ${to}`);
+                    } else if (distance <= 0) {
+                        if (DEBUG) console.warn(`거리가 음수임: ${from} → ${to}`);
                     } else {
                         cost = distance / (velocities?.[service] ?? 1) + (dwells?.[service] ?? 1);
                     }
