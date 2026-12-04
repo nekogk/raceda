@@ -51,7 +51,10 @@ const SHEETS = ["peek", "half", "full"];
 let sheet = "peek";
 
 const occurrences = new Map();
+const walks = new Map();
+const neighborCache = new Map();
 const indexedServices = new Set();
+
 for (const [line, { services, oneway, loop }] of Object.entries(lines)) {
     for (const [service, stops] of Object.entries(services)) {
         const indexed = oneway?.[service] !== undefined || (!loop && new Set(stops).size < stops.length);
@@ -63,7 +66,7 @@ for (const [line, { services, oneway, loop }] of Object.entries(lines)) {
         });
     }
 }
-const walks = new Map();
+
 for (const [id, { walk } = {}] of Object.entries(stations)) {
     for (const other of walk ?? []) {
         for (const [a, b] of [[id, other], [other, id]]) {
@@ -72,7 +75,6 @@ for (const [id, { walk } = {}] of Object.entries(stations)) {
         }
     }
 }
-const neighborCache = new Map();
 
 const pointsOf = (v) => (Array.isArray(v?.[0]) ? v : v ? [v] : []);
 function positionOf(lineData, service, id, nth = 0) {
