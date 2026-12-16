@@ -1,12 +1,14 @@
 @font-face {
   font-family: 'sansRm';
   src: url('/fonts/RusimezSans.otf') format('opentype');
+  unicode-range: U+E000-EFFF;
   font-weight: 400;
 }
 
 @font-face {
   font-family: 'sansRm';
   src: url('/fonts/RusimezSansBold.otf') format('opentype');
+  unicode-range: U+E000-EFFF;
   font-weight: 700;
 }
 
