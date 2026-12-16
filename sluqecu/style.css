@@ -4,7 +4,7 @@
   font-weight: 700;
 }
 
-:root { --sans-font: 'sansLa', 'sansRm', 'sansSc', sans-serif; }
+:root { --sans-font: 'sansRm', 'sansLa', 'sansSc', sans-serif; }
 
 .hy-icon,
 .sq1-icon,
